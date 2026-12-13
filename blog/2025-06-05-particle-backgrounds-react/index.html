@@ -3,42 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3ed">
-  <title>Creating Interactive Particle Backgrounds in React | Jashandeep Singh Bedi</title>
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="color-scheme" content="light dark">
+  <title>Creating Interactive Particle Backgrounds in React · Jashandeep Singh Bedi</title>
   <meta name="description" content="Canvas, mouse interaction, and the tricks that keep an animation running smoothly.">
   <link rel="canonical" href="https://jdsb06.github.io/blog/2025-06-05-particle-backgrounds-react/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Creating Interactive Particle Backgrounds in React | Jashandeep Singh Bedi">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jashan, indexed.">
+  <meta property="og:title" content="Creating Interactive Particle Backgrounds in React · Jashandeep Singh Bedi">
   <meta property="og:description" content="Canvas, mouse interaction, and the tricks that keep an animation running smoothly.">
   <meta property="og:url" content="https://jdsb06.github.io/blog/2025-06-05-particle-backgrounds-react/">
-  <meta property="og:image" content="https://jdsb06.github.io/assets/portrait.webp">
+  <meta property="og:image" content="https://jdsb06.github.io/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jashan, indexed. A personal index by Jashandeep Singh Bedi.">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/eb-garamond.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <script>try{var t=localStorage.getItem('jashan-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
   <script type="module" src="/assets/site.js"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
-  <header class="header wrap" id="top">
-    <a class="wordmark" href="/" aria-label="Jashandeep Singh Bedi home">JDSB<span aria-hidden="true">.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="/#work">Work</a>
-      <a href="/#about">About</a>
-      <a href="/#writing" aria-current="true">Writing</a>
-    </nav>
-    <a class="resume-link" href="/resume.pdf">Résumé <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M5 5h6v6"/></svg></a>
-  </header>
-  <main id="main" tabindex="-1"><article class="wrap detail">
-    <header class="page-heading">
-    <a class="back" href="/blog/"><span aria-hidden="true">←</span> All posts</a>
-    <h1>Creating Interactive Particle Backgrounds in React</h1>
-    <p>Canvas, mouse interaction, and the tricks that keep an animation running smoothly.</p>
-  </header>
-    <p class="detail-meta label">Frontend · <time datetime="2025-06-05">Jun 5, 2025</time></p>
-    <div class="prose"><p>Interactive particle backgrounds can add a dynamic and engaging element to your web applications. In this post, we&#39;ll explore how to create a performant particle system using React and the HTML5 Canvas API.</p>
+  <div class="masthead" id="top">
+    <header class="wrap header">
+      <a class="wordmark" href="/" aria-label="Jashan, indexed. Home"><svg class="monogram" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="2" stroke="currentColor"/><path d="M20 11v17a7 7 0 0 1-7 7H9m15-24h5a9 9 0 0 1 0 18h-5V11Zm0 18v6h11m3-1h2v2h-2z" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span>Jashan, <em>indexed.</em></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="/projects/">Project atlas</a><a href="/blog/" aria-current="true">Writing</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+      <div class="header-actions">
+        <a class="nav-resume" href="/resume.pdf">Résumé <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <button type="button" class="icon-button" data-open-palette aria-label="Search the site" title="Search the site (Ctrl or ⌘ K)" hidden><svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3.8"/><path d="m10 10 3 3"/></svg></button>
+        <button type="button" class="icon-button" data-theme-button aria-label="Change color theme" hidden><svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.65"/><path d="M8 1v2m0 10v2m7-7h-2M3 8H1m12-5-1.5 1.5m-7 7L3 13m10 0-1.5-1.5m-7-7L3 3"/></svg></button>
+        <details class="mobile-menu">
+          <summary aria-label="Navigation menu"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M2 8h12M2 11h12"/></svg></summary>
+          <nav aria-label="Mobile navigation"><a href="/projects/">Project atlas</a><a href="/blog/" aria-current="true">Writing</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/resume.pdf">Résumé <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></nav>
+        </details>
+      </div>
+    </header>
+  </div>
+  <main id="main" tabindex="-1"><article class="wrap note-page">
+    <a class="back-link" href="/blog/"><span aria-hidden="true">←</span> All writing</a>
+    <header class="page-head"><p class="eyebrow">Frontend</p><h1>Creating Interactive Particle Backgrounds in React</h1><p class="lede">Canvas, mouse interaction, and the tricks that keep an animation running smoothly.</p></header>
+    <p class="note-date eyebrow"><time datetime="2025-06-05">Jun 5, 2025</time> · 4 min read</p>
+    <div class="prose reading"><p>Interactive particle backgrounds can add a dynamic and engaging element to your web applications. In this post, we&#39;ll explore how to create a performant particle system using React and the HTML5 Canvas API.</p>
 <h2>Setting Up the Canvas Component</h2>
 <p>First, let&#39;s create a basic canvas component:</p>
-<pre><code class="language-typescript">import { useEffect, useRef } from &#39;react&#39;;
+<pre tabindex="0" role="region" aria-label="Code example 1"><code class="language-typescript">import { useEffect, useRef } from &#39;react&#39;;
 
 interface Particle {
   x: number;
@@ -112,7 +123,7 @@ export function ParticleBackground() {
 </code></pre>
 <h2>Adding Interactivity</h2>
 <p>Let&#39;s make the particles respond to mouse movement:</p>
-<pre><code class="language-typescript">function ParticleBackground() {
+<pre tabindex="0" role="region" aria-label="Code example 2"><code class="language-typescript">function ParticleBackground() {
   // ... previous code ...
 
   const handleMouseMove = (event: React.MouseEvent&lt;HTMLCanvasElement&gt;) =&gt; {
@@ -150,7 +161,7 @@ export function ParticleBackground() {
 </code></pre>
 <h2>Optimizing Performance</h2>
 <p>To ensure smooth animations, we need to optimize our particle system:</p>
-<pre><code class="language-typescript">function ParticleBackground() {
+<pre tabindex="0" role="region" aria-label="Code example 3"><code class="language-typescript">function ParticleBackground() {
   // ... previous code ...
 
   const drawParticles = useCallback((ctx: CanvasRenderingContext2D) =&gt; {
@@ -186,7 +197,7 @@ export function ParticleBackground() {
 </code></pre>
 <h2>Adding Particle Connections</h2>
 <p>To create a network effect, we can draw lines between nearby particles:</p>
-<pre><code class="language-typescript">function drawConnections(ctx: CanvasRenderingContext2D) {
+<pre tabindex="0" role="region" aria-label="Code example 4"><code class="language-typescript">function drawConnections(ctx: CanvasRenderingContext2D) {
   for (let i = 0; i &lt; particles.current.length; i++) {
     for (let j = i + 1; j &lt; particles.current.length; j++) {
       const p1 = particles.current[i];
@@ -220,12 +231,23 @@ export function ParticleBackground() {
 <p>The complete implementation provides a foundation for creating engaging background effects that can be customized to match your application&#39;s design.</p>
 <p>Would you like to explore any specific aspect of the particle system in more detail?</p>
 </div>
+    <section class="section related"><div class="section-heading"><h2>On the <em>atlas.</em></h2></div><a class="text-link" href="/projects/particle-backgrounds/">Interactive canvas particles<svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a></section>
+
   </article></main>
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>© Jashandeep Singh Bedi</span>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="wordmark" href="/" aria-label="Jashan, indexed. Home"><svg class="monogram" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="2" stroke="currentColor"/><path d="M20 11v17a7 7 0 0 1-7 7H9m15-24h5a9 9 0 0 1 0 18h-5V11Zm0 18v6h11m3-1h2v2h-2z" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span>Jashan, <em>indexed.</em></span></a>
+      <p>Jashandeep Singh Bedi <span>·</span> Bengaluru, India</p>
+      <div class="footer-links"><a href="https://github.com/Jdsb06">GitHub <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a href="/contact/">Contact <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a><a href="#top">Top <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3m-4 4 4-4 4 4"/></svg></a></div>
     </div>
   </footer>
+  <dialog class="palette" aria-labelledby="palette-title" data-palette>
+    <div class="palette-head"><h2 id="palette-title">Search the index</h2><button type="button" class="icon-button" data-close-palette aria-label="Close search"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>
+    <label for="site-search" class="sr-only">Search pages, projects, and notes</label>
+    <input id="site-search" type="search" placeholder="Try “InfiniBand” or “SQLite”" autocomplete="off" autofocus>
+    <p class="eyebrow" data-palette-status role="status"></p>
+    <ul data-palette-results></ul>
+    <p class="palette-help"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>↵</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
 </body>
 </html>

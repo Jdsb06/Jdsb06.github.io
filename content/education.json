@@ -1,0 +1,204 @@
+[
+  {
+    "title": "Systems & hardware",
+    "courses": [
+      {
+        "title": "Digital Design",
+        "semester": 1,
+        "projects": []
+      },
+      {
+        "title": "Computer Architecture",
+        "semester": 2,
+        "projects": [
+          "viper64",
+          "mips-assembler"
+        ]
+      },
+      {
+        "title": "Computer Networks",
+        "semester": 2,
+        "projects": [
+          "tcp-rdma-latency"
+        ]
+      },
+      {
+        "title": "Signals and Systems",
+        "semester": 3,
+        "projects": []
+      },
+      {
+        "title": "Operating Systems & lab",
+        "semester": 4,
+        "projects": [
+          "taskforge",
+          "posix-ipc"
+        ]
+      },
+      {
+        "title": "Network-based Computing for HPC and AI",
+        "semester": 5,
+        "projects": [
+          "infiniband-isolation",
+          "shared-memory-allreduce"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Software & data",
+    "courses": [
+      {
+        "title": "C Programming & lab",
+        "semester": 1,
+        "projects": [
+          "warehouse-management"
+        ]
+      },
+      {
+        "title": "Python Programming & lab",
+        "semester": 1,
+        "projects": [
+          "cuisinecontrol"
+        ]
+      },
+      {
+        "title": "Data Structures and Algorithms & lab",
+        "semester": 2,
+        "projects": []
+      },
+      {
+        "title": "C++ Programming",
+        "semester": 3,
+        "projects": []
+      },
+      {
+        "title": "Java Programming",
+        "semester": 3,
+        "projects": [
+          "smart-campus"
+        ]
+      },
+      {
+        "title": "Design and Analysis of Algorithms",
+        "semester": 4,
+        "projects": []
+      },
+      {
+        "title": "Database Systems & lab",
+        "semester": 4,
+        "projects": [
+          "persistent-data-store"
+        ]
+      },
+      {
+        "title": "Advanced Topics in Databases",
+        "semester": 5,
+        "projects": [
+          "sqlite-query-optimization",
+          "lru-k-buffer-cache",
+          "database-histograms"
+        ]
+      },
+      {
+        "title": "Machine Learning",
+        "semester": 5,
+        "projects": [
+          "lendingclub-default",
+          "geothermal-regression"
+        ]
+      },
+      {
+        "title": "Software Engineering & lab",
+        "semester": 5,
+        "projects": [
+          "financial-ledger"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Mathematics & theory",
+    "courses": [
+      {
+        "title": "Probability and Statistics",
+        "semester": 1,
+        "projects": []
+      },
+      {
+        "title": "Calculus",
+        "semester": 1,
+        "projects": []
+      },
+      {
+        "title": "Linear Algebra",
+        "semester": 2,
+        "projects": []
+      },
+      {
+        "title": "Discrete Mathematics",
+        "semester": 3,
+        "projects": []
+      },
+      {
+        "title": "Optimization",
+        "semester": 3,
+        "projects": [
+          "optifolio"
+        ]
+      },
+      {
+        "title": "Abstract Algebra and Applications",
+        "semester": 4,
+        "projects": []
+      },
+      {
+        "title": "Introduction to Automata Theory and Computability",
+        "semester": 5,
+        "projects": []
+      },
+      {
+        "title": "Cryptographic Engineering",
+        "semester": 5,
+        "projects": []
+      }
+    ]
+  },
+  {
+    "title": "Science, communication & society",
+    "courses": [
+      {
+        "title": "Economics",
+        "semester": 1,
+        "projects": []
+      },
+      {
+        "title": "English",
+        "semester": 1,
+        "projects": [
+          "peru-24-7"
+        ]
+      },
+      {
+        "title": "Economics II",
+        "semester": 2,
+        "projects": []
+      },
+      {
+        "title": "Physics & lab",
+        "semester": 3,
+        "projects": []
+      },
+      {
+        "title": "Technical Communication",
+        "semester": 4,
+        "projects": []
+      },
+      {
+        "title": "Social Pathways to IT",
+        "semester": 4,
+        "projects": []
+      }
+    ]
+  }
+]

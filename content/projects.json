@@ -2,140 +2,1526 @@
   {
     "slug": "sqlite-query-optimization",
     "title": "Inside SQLite’s query planner",
-    "category": "Database systems",
-    "date": "November 2026",
-    "summary": "I traced how SQLite chooses a join order, then tested a pruning rule that cuts the number of candidate plans it evaluates.",
-    "stack": ["C", "SQLite", "Python", "TPC-H"],
-    "featured": true,
-    "visual": "query",
-    "links": [
-      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/adbms-project" }
+    "year": 2026,
+    "topics": [
+      "databases",
+      "systems"
     ],
+    "summary": "Tracing SQLite’s join search and testing which candidate plans it can afford to skip.",
+    "stack": [
+      "C",
+      "SQLite N3",
+      "Python",
+      "TPC-H"
+    ],
+    "kind": "Individual course project",
     "details": [
-      "For an individual Advanced Topics in Databases project, I instrumented SQLite’s N3 planner and built a Python trace parser and an offline browser viewer to replay its decisions.",
-      "On TPC-H SF1 query 8, connected-prefix pruning reduced cost evaluations from 823 to 244 and median statement preparation from 31.463 to 22.430 µs. Both builds returned the same rows with the same final plan.",
-      "A selective-dimensions counterexample ran about 10× slower after pruning. The rule discarded the prefix that let SQLite use both columns of a composite index. The repository includes the trace, timing data, and final course report."
+      [
+        "Tracing the planner",
+        "I followed N3’s join search in GDB, instrumented candidate extensions in SQLite, and built a Python trace parser and an offline JavaScript viewer. The viewer helped me see which candidates reached the costing step and which survived the search."
+      ],
+      [
+        "What the rule changes",
+        "The prototype builds a graph from equality joins and skips disconnected extensions when the rule applies. Unsupported shapes bypass it, and the planner retries without pruning if the search frontier empties."
+      ],
+      [
+        "Where it fails",
+        "The selective-dimensions workload lost a prefix that made both columns of a composite index usable. Its median execution rose from 3.987 to 40.259 µs. A cheaper search can cost more at execution time."
+      ],
+      [
+        "Measurement scope",
+        "The final course report covers three workloads on one Linux i3-1315U machine. Timing builds ran with tracing disabled and report warm-cache medians across 28 samples. The report documents AI assistance with source changes, debugging, trace interpretation, and writing."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/adbms-project"
+      },
+      {
+        "label": "Final course report",
+        "url": "https://github.com/Jdsb06/adbms-project/blob/main/output/report/final-project-report.pdf"
+      },
+      {
+        "label": "Experiment artifacts",
+        "url": "https://github.com/Jdsb06/adbms-project/tree/main/experiments/connected-prefix"
+      }
+    ],
+    "feature": 1,
+    "symbol": "database",
+    "demo": "sqlite",
+    "question": "How much of a join search can SQLite skip?",
+    "evidence": [
+      [
+        "TPC-H SF1 query 8",
+        "Baseline",
+        "Pruned"
+      ],
+      [
+        "Cost evaluations",
+        "823",
+        "244"
+      ],
+      [
+        "Median preparation",
+        "31.463 µs",
+        "22.430 µs"
+      ],
+      [
+        "Median execution",
+        "152.695 ms",
+        "152.834 ms"
+      ]
+    ],
+    "result": "The two Q8 builds chose the same final plan and returned the same results. The synthetic counterexample took about 10× as long to execute after pruning.",
+    "related": [
+      "lru-k-buffer-cache",
+      "database-histograms",
+      "financial-ledger"
+    ],
+    "month": 11
+  },
+  {
+    "slug": "infiniband-isolation",
+    "title": "Tail latency on InfiniBand",
+    "year": 2026,
+    "topics": [
+      "hpc",
+      "systems"
+    ],
+    "summary": "Measuring what happens to a tiny probe when bulk traffic shares its communication resources.",
+    "stack": [
+      "LCI",
+      "MPI",
+      "UCX",
+      "InfiniBand verbs"
+    ],
+    "kind": "Course replication and original experiments",
+    "details": [
+      [
+        "Starting with a reproduction",
+        "I adapted the SC 2025 LCI benchmark for two QDR InfiniBand nodes and compared LCI over verbs with MPICH over UCX. The reproduced workloads covered process rate, thread rate, and bandwidth."
+      ],
+      [
+        "Adding a second workload",
+        "I sent a 64 B round-trip probe alongside background workers. In a shared layout the probe and workers used the same communication resources. In the dedicated layout they used separate software communication resources over the same physical link."
+      ],
+      [
+        "What the run shows",
+        "At eight workers sending 1 MiB messages, p99 round-trip latency dropped sharply with dedicated resources while bulk payload throughput stayed near 31.6 Gb/s. The table averages the per-launch p99 and bulk rate over six launches per configuration."
+      ],
+      [
+        "What remains open",
+        "The latency distributions are consistent with bulk work delaying probes in roughly whole-transfer increments in shared LCI. The experiment leaves the relative effects of lock wait, progress, and NIC queueing unresolved. The measured stack pair and one cluster limit generalization."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/nhpc-project"
+      },
+      {
+        "label": "Full course report",
+        "url": "https://github.com/Jdsb06/nhpc-project/blob/main/report/final-report.pdf"
+      },
+      {
+        "label": "Mixed-message results",
+        "url": "https://github.com/Jdsb06/nhpc-project/blob/main/docs/results-summary.md"
+      }
+    ],
+    "feature": 2,
+    "symbol": "network",
+    "demo": "network",
+    "question": "Can a 64-byte message get a turn?",
+    "evidence": [
+      [
+        "Configuration",
+        "Mean per-launch p99 RTT",
+        "Bulk payload rate"
+      ],
+      [
+        "LCI shared",
+        "2,129.28 µs",
+        "31.689 Gb/s"
+      ],
+      [
+        "LCI dedicated",
+        "22.21 µs",
+        "31.711 Gb/s"
+      ],
+      [
+        "MPICH shared",
+        "6,907.40 µs",
+        "31.540 Gb/s"
+      ],
+      [
+        "MPICH dedicated",
+        "19.81 µs",
+        "31.532 Gb/s"
+      ]
+    ],
+    "related": [
+      "pipeline-parallel-training",
+      "mpi-rdma-benchmarks",
+      "tcp-rdma-latency"
+    ],
+    "month": 12
+  },
+  {
+    "slug": "libmemctl",
+    "title": "libmemctl",
+    "year": 2026,
+    "topics": [
+      "systems",
+      "architecture"
+    ],
+    "summary": "A thread-safe C11 allocator that turns Linux mappings into reusable, aligned blocks.",
+    "stack": [
+      "C11",
+      "Linux mmap",
+      "pthread",
+      "Size classes"
+    ],
+    "kind": "Solo hackathon project",
+    "details": [
+      [
+        "From mappings to blocks",
+        "I grouped small allocations into 64 size classes and split each class across eight shards. A small request can reuse a slot in a region instead of asking Linux for a new mapping."
+      ],
+      [
+        "Ownership and reclamation",
+        "A free goes back to its original owner even when another thread calls it. Per-class locks protect the metadata. Empty small regions and eligible large mappings share a 2 MiB cap, and trimming releases cached empty mappings."
+      ],
+      [
+        "Correctness and cost",
+        "The project reports six official tests, sanitizer runs and targeted concurrency tests. In a five-process local benchmark, caching raised eight-thread large-object throughput while increasing virtual-memory growth and lowering the mixed-workload median. Sparse live allocations can still pin regions."
+      ],
+      [
+        "Recognition",
+        "Second place in Systems Programming at the Synergy Low-Level Hackathon, IIIT Bangalore, November 2026."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/low-level-synergy26"
+      },
+      {
+        "label": "Architecture",
+        "url": "https://github.com/Jdsb06/low-level-synergy26/blob/main/docs/architecture.md"
+      },
+      {
+        "label": "Benchmark methodology",
+        "url": "https://github.com/Jdsb06/low-level-synergy26/blob/main/docs/report.md"
+      }
+    ],
+    "feature": 3,
+    "symbol": "memory",
+    "demo": "allocator",
+    "question": "What should an allocator keep after free?",
+    "evidence": [
+      [
+        "Local benchmark",
+        "Earlier build",
+        "Selected build"
+      ],
+      [
+        "Large requests · 8 threads",
+        "43,663 calls/s",
+        "74,036 calls/s"
+      ],
+      [
+        "Mixed trace · 8 threads",
+        "57.639M calls/s",
+        "51.240M calls/s"
+      ],
+      [
+        "Large-burst virtual growth",
+        "50,176 KiB",
+        "67,584 KiB"
+      ]
+    ],
+    "related": [
+      "taskforge",
+      "posix-ipc",
+      "lru-k-buffer-cache"
+    ],
+    "month": 11
+  },
+  {
+    "slug": "exam-ct-downloader",
+    "title": "Exam CT Answer Script Downloader",
+    "year": 2026,
+    "topics": [
+      "tools",
+      "web"
+    ],
+    "summary": "A Chrome and Edge extension for saving scanned answer scripts from signed-in CodeTantra reviews.",
+    "stack": [
+      "JavaScript",
+      "Manifest V3",
+      "Chrome & Edge"
+    ],
+    "kind": "Individual utility",
+    "details": [
+      [
+        "The problem",
+        "Downloading my own reviewed papers meant opening one result at a time. I built a browser extension that collects the papers available in a signed-in review session and lets the user select which PDFs to save."
+      ],
+      [
+        "Making the batch usable",
+        "The interface distinguishes a ready download from a paper whose scan is unavailable. Released versions also offer an opt-in appendix for marks and evaluator comments already visible in the review."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/exam-ct-answer-script-downloader"
+      },
+      {
+        "label": "GitHub releases",
+        "url": "https://github.com/Jdsb06/exam-ct-answer-script-downloader/releases"
+      }
+    ],
+    "feature": 4,
+    "symbol": "tool",
+    "question": "Why download each paper by hand?",
+    "related": [
+      "synergy-website",
+      "mindshift"
+    ],
+    "month": 12
+  },
+  {
+    "slug": "viper64",
+    "title": "Viper64",
+    "year": 2025,
+    "topics": [
+      "architecture",
+      "systems"
+    ],
+    "summary": "A five-stage RISC-V simulator that makes forwarding, hazards, and register write-back visible cycle by cycle.",
+    "stack": [
+      "Python",
+      "RISC-V",
+      "RV64IMD",
+      "ISA simulation"
+    ],
+    "kind": "Architecture course team project",
+    "details": [
+      [
+        "Making the pipeline visible",
+        "Our team modeled fetch, decode, execute, memory, and write-back in Python. The simulator implements RV64IM with double-precision floating-point operations and offers a trace of what each stage sees."
+      ],
+      [
+        "My part",
+        "I worked on instruction decoding, hazard handling, and traces. Forwarding can deliver a result before write-back. A load-use hazard can still require waiting for data from memory."
+      ],
+      [
+        "What the model measures",
+        "The output helps follow dependencies and state transitions in the simulator. It models a pipeline at the instruction level."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/Viper64"
+      },
+      {
+        "label": "Pipeline implementation",
+        "url": "https://github.com/Jdsb06/Viper64/blob/main/riscv_processor/core/pipeline.py"
+      }
+    ],
+    "aliases": [
+      "project-2"
+    ],
+    "feature": 5,
+    "symbol": "chip",
+    "question": "What happens between decode and write-back?",
+    "diagram": [
+      "Fetch",
+      "Decode",
+      "Execute",
+      "Memory",
+      "Write-back"
+    ],
+    "diagramCaption": "Five pipeline stages. Forwarding lets later stages feed operand values back into execute.",
+    "related": [
+      "mips-assembler",
+      "taskforge",
+      "pipeline-parallel-training"
     ]
+  },
+  {
+    "slug": "lendingclub-default",
+    "title": "LendingClub default prediction",
+    "year": 2026,
+    "topics": [
+      "ml",
+      "data",
+      "web"
+    ],
+    "summary": "An out-of-time evaluation of default risk on historical loans, with a Streamlit app for inspecting decisions.",
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "LightGBM",
+      "Streamlit"
+    ],
+    "kind": "Machine Learning course team project",
+    "details": [
+      [
+        "Separating past and future",
+        "Our team used a stratified sample of 250,000 loans, trained on issues through 2016, and kept a later cohort for testing. Features already available at the offer stage included grade and interest rate. Fields revealed during repayment were removed."
+      ],
+      [
+        "My part",
+        "I built the Streamlit interface and led the lending-policy and cost-sensitive analysis. The app brings predictions, model explanations, and decision cutoffs into one place."
+      ],
+      [
+        "Results in context",
+        "XGBoost led the prescribed models on the holdout with ROC-AUC 0.7257. The app used sigmoid-calibrated LightGBM selected on development data, with holdout ROC-AUC 0.7149. Policy outcomes depend on the assumed costs and the historical accepted-loan sample."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/ml-project"
+      },
+      {
+        "label": "App guide",
+        "url": "https://github.com/Jdsb06/ml-project/blob/main/app/README.md"
+      },
+      {
+        "label": "Final benchmark",
+        "url": "https://github.com/Jdsb06/ml-project/blob/main/results/checkpoint4/final_metrics.csv"
+      }
+    ],
+    "feature": 6,
+    "symbol": "model",
+    "question": "What changes when a bad approval costs more than a missed loan?",
+    "diagram": [
+      "Historical offers",
+      "Train through 2016",
+      "Choose on development",
+      "Evaluate on 2017+"
+    ],
+    "diagramCaption": "The team froze model and policy choices before evaluating the later loan cohort.",
+    "related": [
+      "geothermal-regression",
+      "optifolio",
+      "lifestack-grpo"
+    ],
+    "month": 11
   },
   {
     "slug": "financial-ledger",
     "title": "Double-entry financial ledger",
-    "category": "Backend engineering",
-    "date": "November 2026",
-    "summary": "A simulated wallet and merchant dashboard with idempotent transfers, payouts, and auditable statements.",
-    "stack": ["FastAPI", "SQLite WAL", "React"],
-    "featured": true,
-    "visual": "ledger",
-    "links": [
-      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/SELab_project" }
+    "year": 2026,
+    "topics": [
+      "software",
+      "databases",
+      "web"
     ],
+    "summary": "A simulated wallet and merchant dashboard with idempotent transfers, payouts, and auditable statements.",
+    "stack": [
+      "FastAPI",
+      "SQLite WAL",
+      "React",
+      "Playwright"
+    ],
+    "kind": "Software Engineering Lab team project",
     "details": [
-      "I led ledger delivery on a four-person software engineering team and worked on simulated payouts, running-balance statements, and webhook replay.",
-      "In threaded and multiprocess tests, eight concurrent requests sharing an idempotency key posted one transfer. Our team passed 253 backend tests and eight cross-browser tests."
+      [
+        "My part",
+        "I led core ledger delivery on a four-person team, including the transfer workflow and acceptance checks. I later led the merchant closeout work for simulated payouts, statements with running balances, and webhook replay. A teammate built the original dashboard."
+      ],
+      [
+        "Testing the boundary",
+        "We drove eight concurrent requests with the same idempotency key into a fresh SQLite WAL database. Both the threaded and multiprocess variants posted one transfer. The team closeout recorded 253 backend tests and eight browser tests across Chromium and Firefox."
+      ],
+      [
+        "Design scope",
+        "Balanced postings and replayable requests make the simulated workflow auditable. SQLite’s single-writer model is part of the design context. The course repository documents AI assistance and a simulated payments environment."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/SELab_project"
+      },
+      {
+        "label": "Core transfer pull request",
+        "url": "https://github.com/Jdsb06/SELab_project/pull/61"
+      },
+      {
+        "label": "v1.0.0 release",
+        "url": "https://github.com/Jdsb06/SELab_project/releases/tag/v1.0.0"
+      }
+    ],
+    "symbol": "ledger",
+    "question": "What should happen when eight requests try to move the same money?",
+    "diagram": [
+      "Transfer request",
+      "Idempotency check",
+      "Balanced postings",
+      "Statement"
+    ],
+    "diagramCaption": "A retry can return the earlier transfer without posting another pair of entries.",
+    "related": [
+      "sqlite-query-optimization",
+      "smart-campus",
+      "taskforge"
+    ],
+    "month": 11
+  },
+  {
+    "slug": "pipeline-parallel-training",
+    "title": "Pipeline-parallel training experiments",
+    "year": 2026,
+    "topics": [
+      "hpc",
+      "ml"
+    ],
+    "summary": "A two-stage training pipeline for separating scheduling gains from communication-resource gains.",
+    "stack": [
+      "C++",
+      "LCI",
+      "MPICH",
+      "1F1B",
+      "CPU training"
+    ],
+    "kind": "Course project extension",
+    "details": [
+      [
+        "From network latency to an application",
+        "I built a two-stage pipeline to compare serialized execution with one-forward-one-backward scheduling. Synthetic actions let me control compute time and message size. A CPU MLP provided a separate end-to-end training workload."
+      ],
+      [
+        "When dedication helped",
+        "With eight microbatches and 50 µs of synthetic compute per action, dedicated LCI raised step rate 1.323× at 1 MiB and 1.626× at 4 MiB. At 1 MiB with 500 µs per action, layout changed the paired speed ratios by less than 0.05% for both libraries."
+      ],
+      [
+        "When scheduling mattered more",
+        "In the shared 16 KiB CPU MLP case, 1F1B improved step rate 1.267× for LCI and 1.239× for MPICH over serial execution. Changing the resource layout had less than 0.1% effect on step time in that case. The runs cover this CPU setup and two stages."
+      ]
+    ],
+    "links": [
+      {
+        "label": "Pipeline results and controls",
+        "url": "https://github.com/Jdsb06/nhpc-project/blob/main/docs/pipeline-results.md"
+      },
+      {
+        "label": "Pipeline experiments",
+        "url": "https://github.com/Jdsb06/nhpc-project/tree/main/extension/pipeline"
+      }
+    ],
+    "symbol": "network",
+    "question": "When does a faster communication path speed up training?",
+    "diagram": [
+      "Forward on A",
+      "Activations → B",
+      "Backward on B",
+      "Gradients → A"
+    ],
+    "diagramCaption": "Microbatches carry activations forward and gradients back across the two-stage boundary.",
+    "related": [
+      "infiniband-isolation",
+      "mpi-rdma-benchmarks",
+      "lendingclub-default"
+    ],
+    "month": 12
+  },
+  {
+    "slug": "lru-k-buffer-cache",
+    "title": "LRU-K buffer cache simulator",
+    "year": 2026,
+    "topics": [
+      "databases",
+      "systems"
+    ],
+    "summary": "A buffer-pool simulator for comparing recency and reference history under seeded workloads.",
+    "stack": [
+      "C++",
+      "LRU-K",
+      "Buffer management"
+    ],
+    "kind": "Individual database coursework",
+    "details": [
+      [
+        "Keeping enough history",
+        "LRU-K compares the time of each page’s Kth most recent counted reference. The simulator tracks timestamp history, filters correlated references, expires retained histories, and gives ties a deterministic outcome."
+      ],
+      [
+        "Comparing policies",
+        "The default two-pool experiment compares LRU-1, LRU-2, and LRU-3 over 13 buffer sizes and 100,000 page references. The experiment exposes the effects of policy and workload without assigning a universal hit-rate improvement."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/adbms"
+      }
+    ],
+    "symbol": "database",
+    "demo": "cache",
+    "question": "Should a cache remember more than the last access?",
+    "related": [
+      "database-histograms",
+      "sqlite-query-optimization",
+      "libmemctl"
+    ],
+    "month": 9
+  },
+  {
+    "slug": "database-histograms",
+    "title": "Database histograms and statistics",
+    "year": 2026,
+    "topics": [
+      "databases",
+      "data"
+    ],
+    "summary": "Exploring PostgreSQL statistics and building V-optimal histograms for sampled data.",
+    "stack": [
+      "PostgreSQL",
+      "Python",
+      "Dynamic programming"
+    ],
+    "kind": "Individual database coursework",
+    "details": [
+      [
+        "Method",
+        "I inspected PostgreSQL catalog statistics and compared sampled distributions. The V-optimal histogram routine uses prefix statistics to score candidate buckets and dynamic programming to choose boundaries that minimize within-bucket error."
+      ],
+      [
+        "Connection to planning",
+        "These summaries are an input to cardinality estimation. The experiment focused on statistics and bucket selection."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/adbms"
+      }
+    ],
+    "related": [
+      "lru-k-buffer-cache",
+      "sqlite-query-optimization",
+      "geothermal-regression"
     ]
   },
   {
     "slug": "mpi-rdma-benchmarks",
     "title": "Measuring MPI and RDMA",
-    "category": "High-performance computing",
-    "date": "September 2026",
-    "summary": "I measured how eager and rendezvous transfer protocols behave as messages grow from one byte to 128 MB.",
-    "stack": ["C", "MPI", "InfiniBand Verbs"],
-    "featured": true,
-    "visual": "network",
-    "links": [
-      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/nhpc/tree/4a163817d5ad18c9fcdb147a4006e2dcd542119b/a3" }
+    "year": 2026,
+    "topics": [
+      "hpc",
+      "systems"
     ],
+    "summary": "An eager-versus-rendezvous transfer benchmark spanning 1 B to 128 MiB.",
+    "stack": [
+      "C",
+      "MPI",
+      "InfiniBand verbs"
+    ],
+    "kind": "Individual HPC coursework",
     "details": [
-      "I implemented eager transfers with a registered ring buffer and rendezvous transfers with direct RDMA writes. I compared both against an MPI send/receive baseline using the median of 100 measurements per size.",
-      "I timed registration, handshakes, data transfer, and deregistration separately to see which costs mattered at different message sizes."
+      [
+        "Two ways to send",
+        "I used a registered ring buffer for eager transfers and direct RDMA writes for rendezvous. I compared both with an MPI send/receive baseline using 100 measured iterations per size."
+      ],
+      [
+        "Breaking down costs",
+        "The timings separate registration, handshake, data transfer, and deregistration. The later resource-isolation project asks a different question about competing bulk traffic and small probes."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/nhpc/tree/4a163817d5ad18c9fcdb147a4006e2dcd542119b/a3"
+      }
+    ],
+    "related": [
+      "infiniband-isolation",
+      "tcp-rdma-latency",
+      "shared-memory-allreduce"
+    ],
+    "month": 9
+  },
+  {
+    "slug": "tcp-rdma-latency",
+    "title": "TCP and RDMA latency sweep",
+    "year": 2026,
+    "topics": [
+      "hpc",
+      "systems"
+    ],
+    "summary": "A paired coursework study comparing TCP socket round trips with InfiniBand channel and memory semantics.",
+    "stack": [
+      "C",
+      "TCP",
+      "InfiniBand verbs",
+      "Benchmarking"
+    ],
+    "kind": "Individual HPC coursework",
+    "details": [
+      [
+        "Two lab exercises",
+        "I first built a TCP socket round-trip benchmark and then measured InfiniBand channel and memory semantics. The comparison brought both measurements into microseconds so I could inspect latency across message sizes."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/nhpc"
+      }
+    ],
+    "related": [
+      "mpi-rdma-benchmarks",
+      "infiniband-isolation"
     ]
+  },
+  {
+    "slug": "shared-memory-allreduce",
+    "title": "Shared-memory Allreduce",
+    "year": 2026,
+    "topics": [
+      "hpc",
+      "systems"
+    ],
+    "summary": "A single-node integer reduction that divides the output across MPI ranks and OpenMP threads.",
+    "stack": [
+      "C",
+      "MPI shared windows",
+      "OpenMP"
+    ],
+    "kind": "Individual HPC coursework",
+    "details": [
+      [
+        "Method",
+        "I used an MPI shared-memory window for rank-local input slots and a common result buffer. Ranks reduce disjoint chunks with OpenMP and copy the resulting sum back into private output."
+      ],
+      [
+        "Validation",
+        "A separate run verified matching output against MPI_Allreduce across 1–64 MiB and two or four ranks. At 4 MiB and two ranks, median call time fell from 1,736.00 to 546.27 µs. The custom run used eight OpenMP threads per rank, so the comparison shows what additional cores can buy on this node."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/nhpc"
+      }
+    ],
+    "related": [
+      "mpi-rdma-benchmarks",
+      "pipeline-parallel-training"
+    ],
+    "month": 11
   },
   {
     "slug": "taskforge",
     "title": "TaskForge",
-    "category": "Systems programming",
-    "date": "April 2026",
-    "summary": "A multi-client TCP job server in C that bounds concurrent child processes by CPU core count.",
-    "stack": ["C", "POSIX sockets", "Semaphores"],
+    "year": 2026,
+    "topics": [
+      "systems",
+      "software",
+      "hpc"
+    ],
+    "summary": "A multi-client TCP job server in C with execution parallelism bounded by CPU core count.",
+    "stack": [
+      "C",
+      "POSIX sockets",
+      "Semaphores",
+      "File locking"
+    ],
+    "kind": "Operating Systems coursework",
     "details": [
-      "I built fixed-size frame handling, three access roles, and file locking for the user and audit records. Named semaphores limit simultaneous jobs, while a nonblocking wait loop cleans up exited children.",
-      "I validated server behavior with a 132-check automated harness."
+      [
+        "My implementation",
+        "I built full-frame TCP reads, three access roles, and file locking for user and audit records. Named semaphores limit concurrent jobs, and a nonblocking wait loop reaps exited children."
+      ],
+      [
+        "Validation",
+        "I used a 132-check Bash harness to exercise server behavior. The implementation applies operating-systems primitives to a long-running service with multiple clients."
+      ]
+    ],
+    "related": [
+      "posix-ipc",
+      "libmemctl",
+      "financial-ledger"
+    ],
+    "month": 4
+  },
+  {
+    "slug": "persistent-data-store",
+    "title": "Persistent Data Store",
+    "year": 2026,
+    "topics": [
+      "databases",
+      "systems"
+    ],
+    "summary": "A disk-backed C record store with an in-memory index and explicit rollback operations.",
+    "stack": [
+      "C",
+      "Binary files",
+      "Indexing"
+    ],
+    "kind": "Database Systems coursework",
+    "details": [
+      [
+        "Method",
+        "I worked with byte-offset addressing, index loading and flushing, soft deletion, and parent-child associations. The API includes rollback operations for keyed and bulk changes."
+      ]
+    ],
+    "related": [
+      "database-histograms",
+      "financial-ledger",
+      "warehouse-management"
+    ],
+    "month": 2
+  },
+  {
+    "slug": "posix-ipc",
+    "title": "POSIX process control and IPC",
+    "year": 2026,
+    "topics": [
+      "systems"
+    ],
+    "summary": "A collection of Linux user-space exercises on signals, shared memory, and process coordination.",
+    "stack": [
+      "C",
+      "POSIX",
+      "System V IPC",
+      "pthreads"
+    ],
+    "kind": "Operating Systems lab work",
+    "details": [
+      [
+        "What I exercised",
+        "I wrote programs with pipes, FIFOs, message queues, shared memory and semaphores. Other exercises used signals, resource limits, nonblocking multiplexing and threads. These building blocks reappear in TaskForge."
+      ]
+    ],
+    "related": [
+      "taskforge",
+      "libmemctl"
     ]
   },
   {
-    "slug": "lru-k-buffer-cache",
-    "title": "LRU-K buffer cache simulator",
-    "category": "Database systems",
-    "date": "September 2026",
-    "summary": "A simulator for comparing page replacement policies across seeded workloads and buffer sizes.",
-    "stack": ["C++", "LRU-K", "Simulation"],
-    "links": [
-      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/adbms" }
+    "slug": "synergy-website",
+    "title": "Synergy 2026 website",
+    "year": 2026,
+    "topics": [
+      "web",
+      "software"
     ],
-    "details": [
-      "I implemented timestamp histories, correlated-reference filtering, expiry of retained histories, and deterministic eviction. The default two-pool experiment compares LRU-1, LRU-2, and LRU-3 across 13 buffer sizes and 100,000 page references."
-    ]
-  },
-  {
-    "slug": "viper64",
-    "aliases": ["project-2"],
-    "title": "Viper64",
-    "category": "Computer architecture",
-    "date": "2025",
-    "summary": "A five-stage RISC-V processor simulator with hazard detection, forwarding, and cycle-by-cycle tracing.",
-    "stack": ["Python", "RISC-V", "ISA simulation"],
-    "links": [
-      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/Viper64" }
+    "summary": "An interactive festival site with a 3D landing page and a mobile-first event browser.",
+    "stack": [
+      "React",
+      "Three.js",
+      "Framer Motion",
+      "Web Audio",
+      "Vite"
     ],
+    "kind": "Campus frontend team",
     "details": [
-      "Our team modeled instruction fetch, decode, execute, memory, and write-back for a 64-bit pipeline. The simulator supports RV64IM and double-precision floating-point operations and can trace instructions through every stage."
-    ]
+      [
+        "What I worked on",
+        "I contributed the 3D landing interaction, procedural audio, and mobile event interactions including swipes and card flips. I also worked on event search and day/category filters."
+      ],
+      [
+        "Shipping the assets",
+        "I contributed image processing in Vite and Draco model compression tooling so the team could prepare assets as part of its build workflow."
+      ]
+    ],
+    "symbol": "web",
+    "related": [
+      "particle-backgrounds",
+      "personal-portfolio",
+      "exam-ct-downloader"
+    ],
+    "month": 11
   },
   {
     "slug": "smart-campus",
     "title": "Smart Campus Assistant",
-    "category": "Full-stack engineering",
-    "date": "December 2025",
-    "summary": "A campus portal for enrollment, timetables, quizzes, and events.",
-    "stack": ["Java", "Spring Boot", "MySQL"],
-    "links": [
-      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/SmartCampus" }
+    "year": 2025,
+    "topics": [
+      "software",
+      "web",
+      "databases"
     ],
+    "summary": "A campus portal for course enrollment, timetables, quizzes, and events.",
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "Flyway"
+    ],
+    "kind": "Team course project",
     "details": [
-      "I led a six-person team and worked on authentication, access control, database migrations, enrollment, and analytics dashboards."
-    ]
+      [
+        "My part",
+        "I led a six-person team and worked on authentication, access control, database design and migrations, enrollment, and analytics dashboards."
+      ],
+      [
+        "Design",
+        "Spring Security handled session-based access, Flyway kept schema changes versioned, and JdbcTemplate gave us explicit SQL paths where needed."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/SmartCampus"
+      }
+    ],
+    "related": [
+      "financial-ledger",
+      "synergy-website",
+      "linkinder"
+    ],
+    "month": 12
   },
   {
     "slug": "brainhack",
-    "aliases": ["project-1"],
     "title": "BrainHack",
-    "category": "Applied machine learning",
-    "date": "April 2025",
-    "summary": "A digital wellness project with focus tools, goal tracking, and a distraction classifier.",
-    "stack": ["TypeScript", "Python", "XGBoost", "Firebase"],
-    "links": [
-      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/BrainHack" },
-      { "label": "Live demo", "url": "https://brainhack-51c00.web.app/" }
+    "year": 2025,
+    "topics": [
+      "ml",
+      "web"
     ],
+    "summary": "A digital wellness project pairing focus and goal tools with an experimental distraction classifier.",
+    "stack": [
+      "TypeScript",
+      "Python",
+      "XGBoost",
+      "Firebase"
+    ],
+    "kind": "Team project",
     "details": [
-      "I built a binary distraction classifier on over 7,000 behavioral data points and evaluated it using stratified cross-validation. The team paired prediction with a web interface for building focus habits."
+      [
+        "My part",
+        "I built a binary distraction classifier on more than 7,000 behavioral data points. I used contextual features, early stopping, and stratified cross-validation. The team integrated it with a web interface for tracking focus habits."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/BrainHack"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://brainhack-51c00.web.app/"
+      }
+    ],
+    "aliases": [
+      "project-1"
+    ],
+    "related": [
+      "mindshift",
+      "lifestack-grpo"
+    ],
+    "month": 4
+  },
+  {
+    "slug": "factcheck",
+    "title": "FactCheck",
+    "year": 2025,
+    "topics": [
+      "ml",
+      "software",
+      "web"
+    ],
+    "summary": "A claim-checking prototype that retrieves related evidence and compares model responses.",
+    "stack": [
+      "React",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "Redis"
+    ],
+    "kind": "Team prototype",
+    "details": [
+      [
+        "My part",
+        "I worked on the interface and API integration, embedding-based retrieval, evidence aggregation, and caching. The project explored how to display a model’s reasoning alongside the evidence it used."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/Lassi-Lovers"
+      }
+    ],
+    "related": [
+      "lifestack-grpo",
+      "brainhack",
+      "lendingclub-default"
+    ],
+    "month": 6
+  },
+  {
+    "slug": "lifestack-grpo",
+    "title": "LifeStack-GRPO",
+    "year": 2026,
+    "topics": [
+      "ml",
+      "data"
+    ],
+    "summary": "A reinforcement-learning environment for structured time, money, and energy allocation.",
+    "stack": [
+      "PyTorch",
+      "GRPO",
+      "OpenEnv",
+      "LoRA",
+      "Gradio"
+    ],
+    "kind": "Team hackathon project",
+    "details": [
+      [
+        "What I worked on",
+        "I worked on GRPO fine-tuning and handling structured JSON completions, including completion masking and mixed-precision training failures."
+      ],
+      [
+        "Environment",
+        "The project uses a dependency graph that links decisions about time, money, and energy. It was a finalist at the 2026 Meta × PyTorch × Hugging Face AI Hackathon."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/LifeStack-GRPO"
+      },
+      {
+        "label": "Hugging Face Space",
+        "url": "https://huggingface.co/spaces/jdsb06/meta-r2"
+      }
+    ],
+    "related": [
+      "factcheck",
+      "brainhack",
+      "pipeline-parallel-training"
     ]
   },
   {
-    "slug": "bookmyshow-cli",
-    "aliases": ["project-3"],
-    "title": "BookMyShow-style ticketing CLI",
-    "category": "Command-line tools",
-    "date": "2023",
-    "summary": "A Python and MySQL terminal application for browsing events and managing ticket bookings.",
-    "stack": ["Python", "MySQL", "pandas"],
-    "links": [
-      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/bookmyshow.py" },
-      { "label": "Read the write-up", "url": "/blog/2023-02-16-bookmyshow-cli/" }
+    "slug": "healthcare-cost-prediction",
+    "title": "Longitudinal healthcare cost prediction",
+    "year": 2025,
+    "topics": [
+      "ml",
+      "data"
     ],
+    "summary": "A team prototype for forecasting costs across variable-length patient histories.",
+    "stack": [
+      "PyTorch",
+      "Temporal Fusion Transformer",
+      "XGBoost"
+    ],
+    "kind": "Novo Nordisk GBS Hackathon project",
     "details": [
-      "I built the application as a school project and later wrote about how its event listings, bookings, and database tables fit together."
+      [
+        "Approach",
+        "The team combined a Temporal Fusion Transformer with boosted-tree regressors and used quantile loss and mean absolute error in evaluation. The project was mentored by Vivek Yadav."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/BholeChature"
+      }
+    ],
+    "related": [
+      "geothermal-regression",
+      "lendingclub-default"
+    ],
+    "month": 10
+  },
+  {
+    "slug": "geothermal-regression",
+    "title": "Geothermal regression",
+    "year": 2026,
+    "topics": [
+      "ml",
+      "data"
+    ],
+    "summary": "Comparing polynomial features and regularization for geothermal model selection.",
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "Lasso",
+      "Ridge"
+    ],
+    "kind": "Individual ML coursework",
+    "details": [
+      [
+        "Methods and results",
+        "I fitted feature expansion, standardization and regression within each training fold. Stored coursework runs report mean 10-fold R² of 0.967 for degree-5 Lasso and 0.995 for degree-10 Ridge. The corresponding Lasso full fit kept 97 of 461 terms."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/ML_assignment"
+      }
+    ],
+    "related": [
+      "optifolio",
+      "lendingclub-default",
+      "database-histograms"
+    ],
+    "month": 10
+  },
+  {
+    "slug": "optifolio",
+    "title": "OptiFolio",
+    "year": 2025,
+    "topics": [
+      "data",
+      "ml"
+    ],
+    "summary": "A constrained portfolio optimization experiment using an augmented Lagrangian solver.",
+    "stack": [
+      "Python",
+      "NumPy",
+      "SciPy",
+      "Convex optimization"
+    ],
+    "kind": "Optimization course project",
+    "details": [
+      [
+        "Method",
+        "I worked on primal-dual updates for a long-only weighted portfolio, with bounds on individual holdings. The project used covariance shrinkage, stress cases, and residual checks to inspect numerical behavior."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/AIT-203-Optimization-Project"
+      }
+    ],
+    "related": [
+      "geothermal-regression",
+      "lendingclub-default"
+    ],
+    "month": 12
+  },
+  {
+    "slug": "jan-gana-drishti",
+    "title": "Jan Gana Drishti",
+    "year": 2026,
+    "topics": [
+      "data",
+      "web"
+    ],
+    "summary": "A dashboard prototype for exploring enrollment and migration patterns in Aadhaar data.",
+    "stack": [
+      "Python",
+      "Dash",
+      "PostgreSQL",
+      "Pytest"
+    ],
+    "kind": "Team project · public release year",
+    "details": [
+      [
+        "My part",
+        "I worked on dashboard and ingestion validation, using GitHub Actions and Pytest to check changes. The dashboard explored potential signals for migration and fraud analysis."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/jan-gana-drishti-uidai"
+      }
+    ],
+    "related": [
+      "lendingclub-default",
+      "smart-campus"
+    ],
+    "month": 1
+  },
+  {
+    "slug": "mips-assembler",
+    "title": "Two-pass MIPS assembler",
+    "year": 2025,
+    "topics": [
+      "architecture",
+      "tools"
+    ],
+    "summary": "A Python assembler that resolves labels before encoding MIPS instructions.",
+    "stack": [
+      "Python",
+      "MIPS",
+      "Assembly"
+    ],
+    "kind": "Architecture coursework",
+    "details": [
+      [
+        "Two passes",
+        "The first pass records instruction addresses and labels. The second pass can resolve symbols and emit instruction words, even for labels that appear after a branch. The published walkthrough explains the encoding stages."
+      ]
+    ],
+    "links": [
+      {
+        "label": "Assembler walkthrough",
+        "url": "/blog/2025-05-20-two-pass-mips-assembler/"
+      }
+    ],
+    "related": [
+      "viper64",
+      "bookmyshow-cli"
+    ],
+    "month": 5
+  },
+  {
+    "slug": "bookmyshow-cli",
+    "title": "BookMyShow-style ticketing CLI",
+    "year": 2023,
+    "topics": [
+      "software",
+      "tools",
+      "databases"
+    ],
+    "summary": "A Python and MySQL terminal application for browsing events and managing ticket bookings.",
+    "stack": [
+      "Python",
+      "MySQL",
+      "pandas"
+    ],
+    "kind": "School project · write-up year",
+    "details": [
+      [
+        "Early work",
+        "I used a terminal menu for the booking flow and MySQL tables for events and reservations. In the write-up I walked through how the database and interface fit together."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/bookmyshow.py"
+      },
+      {
+        "label": "Original write-up",
+        "url": "/blog/2023-02-16-bookmyshow-cli/"
+      }
+    ],
+    "aliases": [
+      "project-3"
+    ],
+    "related": [
+      "warehouse-management",
+      "smart-campus"
+    ],
+    "month": 2
+  },
+  {
+    "slug": "cuisinecontrol",
+    "title": "CuisineControl",
+    "year": 2024,
+    "topics": [
+      "software",
+      "tools"
+    ],
+    "summary": "A Tkinter restaurant desktop app for ordering, menu administration, and CSV-based order history.",
+    "stack": [
+      "Python",
+      "Tkinter",
+      "CSV"
+    ],
+    "kind": "Four-person programming course project",
+    "details": [
+      [
+        "What we built",
+        "Our team separated the customer ordering flow from the administrator’s menu and order views. The application stored order history in CSV files."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/CuisineControl"
+      }
+    ],
+    "related": [
+      "bookmyshow-cli",
+      "warehouse-management"
+    ],
+    "month": 10
+  },
+  {
+    "slug": "warehouse-management",
+    "title": "Stack Underflow warehouse system",
+    "year": 2024,
+    "topics": [
+      "software",
+      "databases"
+    ],
+    "summary": "A C and MySQL warehouse project for stock, purchase orders, customer orders, and transaction history.",
+    "stack": [
+      "C",
+      "MySQL",
+      "Python",
+      "Matplotlib"
+    ],
+    "kind": "Early programming project",
+    "details": [
+      [
+        "System design",
+        "The project separates inventory, purchase and customer orders, and statistics into modules. Python scripts plot movements recorded by the C application in MySQL."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/Stack-Underflow"
+      }
+    ],
+    "related": [
+      "persistent-data-store",
+      "cuisinecontrol"
+    ],
+    "month": 12
+  },
+  {
+    "slug": "mindshift",
+    "title": "MindShift",
+    "year": 2025,
+    "topics": [
+      "web",
+      "tools"
+    ],
+    "summary": "A web prototype for recording small wins, tracking goals, and reflecting on patterns.",
+    "stack": [
+      "React",
+      "Vite",
+      "Firebase",
+      "Gemini"
+    ],
+    "kind": "Web experiment",
+    "details": [
+      [
+        "Interface",
+        "The project pairs an attention reset action with a momentum log and goals. Its implementation explores how small actions can sit together in one lightweight dashboard."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/MindShift"
+      }
+    ],
+    "related": [
+      "brainhack",
+      "exam-ct-downloader"
     ]
+  },
+  {
+    "slug": "linkinder",
+    "title": "Linkinder",
+    "year": 2025,
+    "topics": [
+      "web",
+      "software"
+    ],
+    "summary": "A collaborative skills-exchange prototype for finding mentors and potential project partners.",
+    "stack": [
+      "JavaScript",
+      "Web application"
+    ],
+    "kind": "Team hackathon prototype",
+    "details": [
+      [
+        "Team scope",
+        "I was one of the contributors listed in the public documentation. The project explored how profiles, skill matching, and messaging could help people meet through shared interests."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/SochteHai"
+      }
+    ],
+    "related": [
+      "mindshift",
+      "smart-campus"
+    ],
+    "month": 7
+  },
+  {
+    "slug": "ambient-light-sync",
+    "title": "Ambient Light Sync",
+    "year": 2026,
+    "topics": [
+      "tools",
+      "web",
+      "systems"
+    ],
+    "summary": "A small experiment in matching a Bluetooth light to the dominant colors on screen.",
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "WebSockets",
+      "Bluetooth LE",
+      "Python"
+    ],
+    "kind": "Personal experiment",
+    "details": [
+      [
+        "Prototype",
+        "The experiment samples a captured screen in a browser canvas and sends color updates to a local Bluetooth controller. It started with a concrete question about making the light follow the screen."
+      ]
+    ],
+    "links": [
+      {
+        "label": "Public project sketch",
+        "url": "https://github.com/Jdsb06/s.rand"
+      }
+    ],
+    "related": [
+      "particle-backgrounds",
+      "exam-ct-downloader"
+    ]
+  },
+  {
+    "slug": "personal-portfolio",
+    "title": "Personal portfolio and GitHub profile",
+    "year": 2026,
+    "topics": [
+      "web",
+      "tools"
+    ],
+    "summary": "An ongoing set of experiments in publishing a personal site, engineering diagrams, and a project archive.",
+    "stack": [
+      "TypeScript",
+      "Static HTML",
+      "SVG",
+      "GitHub Pages"
+    ],
+    "kind": "Personal website",
+    "details": [
+      [
+        "What’s here",
+        "The portfolio brings together old writing, project evidence, and material I previously kept in separate places. Its static build uses one set of project records for the index, map, timeline, and case studies. The illustrated GitHub profile is part of the same ongoing design work."
+      ]
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/Jdsb06/Jdsb06.github.io"
+      },
+      {
+        "label": "GitHub profile",
+        "url": "https://github.com/Jdsb06"
+      }
+    ],
+    "related": [
+      "particle-backgrounds",
+      "synergy-website"
+    ]
+  },
+  {
+    "slug": "particle-backgrounds",
+    "title": "Interactive canvas particles",
+    "year": 2025,
+    "topics": [
+      "web",
+      "tools"
+    ],
+    "summary": "A React and canvas experiment in pointer interaction and animation performance.",
+    "stack": [
+      "React",
+      "Canvas",
+      "JavaScript"
+    ],
+    "kind": "Frontend experiment",
+    "details": [
+      [
+        "What I tried",
+        "The effect uses a canvas drawing loop to respond to pointer movement. The original write-up shows how to keep the animation work off React’s render cycle."
+      ]
+    ],
+    "links": [
+      {
+        "label": "Published walkthrough",
+        "url": "/blog/2025-06-05-particle-backgrounds-react/"
+      }
+    ],
+    "related": [
+      "personal-portfolio",
+      "synergy-website"
+    ],
+    "month": 6
+  },
+  {
+    "slug": "peru-24-7",
+    "title": "Peru 24/7",
+    "year": 2024,
+    "topics": [
+      "tools",
+      "web"
+    ],
+    "summary": "A student news production where I worked on visual identity, shooting, and editing.",
+    "stack": [
+      "Visual identity",
+      "Video editing"
+    ],
+    "kind": "Student media team project",
+    "details": [
+      [
+        "My part",
+        "I designed the logo, worked behind the camera, and edited the group’s news piece. The retrospective covers framing, timing, and how the edit passed between team members."
+      ]
+    ],
+    "links": [
+      {
+        "label": "Original retrospective",
+        "url": "/blog/2025-10-28-peru-24-7/"
+      }
+    ],
+    "related": [
+      "synergy-website",
+      "personal-portfolio"
+    ],
+    "month": 10
+  },
+  {
+    "slug": "content-moderation-env",
+    "title": "ContentModerationEnv",
+    "year": 2026,
+    "topics": [
+      "ml",
+      "web"
+    ],
+    "summary": "A team-built OpenEnv simulation for evaluating how agents apply content moderation policies.",
+    "stack": [
+      "Python",
+      "OpenEnv",
+      "Gradio",
+      "Hugging Face Spaces"
+    ],
+    "kind": "Team hackathon project",
+    "details": [
+      [
+        "What we built",
+        "The environment gives an agent a post, its policy context, and prior events. It then checks the classification, moderation action, and handling of appeals. Some scenarios allow multiple policy-consistent decisions."
+      ],
+      [
+        "My part",
+        "I worked on Gradio compatibility and responsiveness and published the interactive Space. The interface lets a visitor inspect individual scenarios or a queue."
+      ]
+    ],
+    "links": [
+      {
+        "label": "Team repository",
+        "url": "https://github.com/oki-dokii/Meta"
+      },
+      {
+        "label": "Hugging Face Space",
+        "url": "https://huggingface.co/spaces/jdsb06/content-moderation-env"
+      }
+    ],
+    "related": [
+      "lifestack-grpo",
+      "factcheck",
+      "lendingclub-default"
+    ],
+    "month": 4
   }
 ]

@@ -3,55 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3ed">
-  <title>Inside SQLite’s query planner | Jashandeep Singh Bedi</title>
-  <meta name="description" content="I traced how SQLite chooses a join order, then tested a pruning rule that cuts the number of candidate plans it evaluates.">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="color-scheme" content="light dark">
+  <title>Inside SQLite’s query planner · Jashandeep Singh Bedi</title>
+  <meta name="description" content="Tracing SQLite’s join search and testing which candidate plans it can afford to skip.">
   <link rel="canonical" href="https://jdsb06.github.io/projects/sqlite-query-optimization/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Inside SQLite’s query planner | Jashandeep Singh Bedi">
-  <meta property="og:description" content="I traced how SQLite chooses a join order, then tested a pruning rule that cuts the number of candidate plans it evaluates.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jashan, indexed.">
+  <meta property="og:title" content="Inside SQLite’s query planner · Jashandeep Singh Bedi">
+  <meta property="og:description" content="Tracing SQLite’s join search and testing which candidate plans it can afford to skip.">
   <meta property="og:url" content="https://jdsb06.github.io/projects/sqlite-query-optimization/">
-  <meta property="og:image" content="https://jdsb06.github.io/assets/portrait.webp">
+  <meta property="og:image" content="https://jdsb06.github.io/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jashan, indexed. A personal index by Jashandeep Singh Bedi.">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/eb-garamond.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <script>try{var t=localStorage.getItem('jashan-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
   <script type="module" src="/assets/site.js"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
-  <header class="header wrap" id="top">
-    <a class="wordmark" href="/" aria-label="Jashandeep Singh Bedi home">JDSB<span aria-hidden="true">.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="/#work" aria-current="true">Work</a>
-      <a href="/#about">About</a>
-      <a href="/#writing">Writing</a>
-    </nav>
-    <a class="resume-link" href="/resume.pdf">Résumé <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M5 5h6v6"/></svg></a>
-  </header>
-  <main id="main" tabindex="-1"><article class="wrap detail">
-    <header class="page-heading">
-    <a class="back" href="/projects/"><span aria-hidden="true">←</span> All projects</a>
-    <h1>Inside SQLite’s query planner</h1>
-    <p>I traced how SQLite chooses a join order, then tested a pruning rule that cuts the number of candidate plans it evaluates.</p>
-  </header>
-    <div class="detail-meta"><p class="label">Database systems · November 2026</p><ul class="tags" aria-label="Technologies"><li>C</li><li>SQLite</li><li>Python</li><li>TPC-H</li></ul></div>
-    <div class="art art--query" aria-hidden="true">
-      <div class="query-panel">
-        <div class="query-header"><span>TPC-H / Q8</span><span>SQLITE N3</span></div>
-        <div class="query-label">Planner cost evaluations</div>
-        <div class="query-bar"><span>Baseline</span><i></i><b>823</b></div>
-        <div class="query-bar query-bar--pruned"><span>Pruned</span><i></i><b>244</b></div>
-        <div class="query-result"><span>−70.4%</span> evaluations</div>
+  <div class="masthead" id="top">
+    <header class="wrap header">
+      <a class="wordmark" href="/" aria-label="Jashan, indexed. Home"><svg class="monogram" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="2" stroke="currentColor"/><path d="M20 11v17a7 7 0 0 1-7 7H9m15-24h5a9 9 0 0 1 0 18h-5V11Zm0 18v6h11m3-1h2v2h-2z" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span>Jashan, <em>indexed.</em></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="/projects/" aria-current="true">Project atlas</a><a href="/blog/">Writing</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+      <div class="header-actions">
+        <a class="nav-resume" href="/resume.pdf">Résumé <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+        <button type="button" class="icon-button" data-open-palette aria-label="Search the site" title="Search the site (Ctrl or ⌘ K)" hidden><svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3.8"/><path d="m10 10 3 3"/></svg></button>
+        <button type="button" class="icon-button" data-theme-button aria-label="Change color theme" hidden><svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.65"/><path d="M8 1v2m0 10v2m7-7h-2M3 8H1m12-5-1.5 1.5m-7 7L3 13m10 0-1.5-1.5m-7-7L3 3"/></svg></button>
+        <details class="mobile-menu">
+          <summary aria-label="Navigation menu"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12M2 8h12M2 11h12"/></svg></summary>
+          <nav aria-label="Mobile navigation"><a href="/projects/" aria-current="true">Project atlas</a><a href="/blog/">Writing</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/resume.pdf">Résumé <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></nav>
+        </details>
+      </div>
+    </header>
+  </div>
+  <main id="main" tabindex="-1"><article class="wrap project-page">
+    <a class="back-link" href="/projects/#topic-databases"><span aria-hidden="true">←</span> Project atlas</a>
+    <header class="page-head"><p class="eyebrow">Databases &amp; storage / Nov 2026</p><h1>Inside SQLite’s query planner</h1><p class="lede">Tracing SQLite’s join search and testing which candidate plans it can afford to skip.</p></header>
+    <div class="case-grid">
+      <aside class="case-meta" aria-label="Project information">
+        <dl><dt>Context</dt><dd>Individual course project</dd><dt>Tools & concepts</dt><dd>C · SQLite N3 · Python · TPC-H</dd>
+          <dt>Find in the atlas</dt><dd class="case-topics"><a href="/projects/?topic=databases#topic-databases">Databases &amp; storage</a><a href="/projects/?topic=systems#topic-systems">Operating systems &amp; systems programming</a></dd></dl>
+        <div class="case-links"><a class="text-link" href="https://github.com/Jdsb06/adbms-project">GitHub repository<svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a class="text-link" href="https://github.com/Jdsb06/adbms-project/blob/main/output/report/final-project-report.pdf">Final course report<svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a class="text-link" href="https://github.com/Jdsb06/adbms-project/tree/main/experiments/connected-prefix">Experiment artifacts<svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
+      </aside>
+      <div class="case-body">
+        <h2 class="opening-question">How much of a join search can SQLite skip?</h2>
+
+        <section class="case-section"><h2>Tracing the planner</h2><p>I followed N3’s join search in GDB, instrumented candidate extensions in SQLite, and built a Python trace parser and an offline JavaScript viewer. The viewer helped me see which candidates reached the costing step and which survived the search.</p></section><section class="case-section"><h2>What the rule changes</h2><p>The prototype builds a graph from equality joins and skips disconnected extensions when the rule applies. Unsupported shapes bypass it, and the planner retries without pruning if the search frontier empties.</p></section>
+        <section class="lab" aria-labelledby="lab-heading" hidden>
+    <p class="eyebrow">Interactive figure</p>
+    <h2 id="lab-heading">Step through a join search</h2>
+    <p>In this toy equality graph, region joins orders and orders joins lineitem. Pick a mode, then follow what happens when the search tries to combine region and lineitem before reaching orders. The recorded benchmark sits below.</p>
+    <div data-demo="sqlite" hidden><div class="lab-toolbar">
+    <label>Search behavior <select data-mode><option value="base">Original N3</option><option value="pruned">Connected-prefix pruning</option></select></label>
+    <button type="button" data-prev>Previous</button><button type="button" data-next>Next step →</button>
+  </div><div class="lab-display" data-display></div><p class="lab-status" role="status" data-status></p></div>
+  </section>
+        <section class="evidence" aria-labelledby="evidence-title"><h2 id="evidence-title">Recorded measurements</h2>
+    <p>The two Q8 builds chose the same final plan and returned the same results. The synthetic counterexample took about 10× as long to execute after pruning.</p>
+    <table data-evidence><caption class="sr-only">Inside SQLite’s query planner measurements</caption>
+      <thead><tr><th scope="col">TPC-H SF1 query 8</th><th scope="col">Baseline</th><th scope="col">Pruned</th></tr></thead>
+      <tbody><tr><th scope="row">Cost evaluations</th><td>823</td><td>244</td></tr><tr><th scope="row">Median preparation</th><td>31.463 µs</td><td>22.430 µs</td></tr><tr><th scope="row">Median execution</th><td>152.695 ms</td><td>152.834 ms</td></tr></tbody>
+    </table></section>
+        <section class="case-section"><h2>Where it fails</h2><p>The selective-dimensions workload lost a prefix that made both columns of a composite index usable. Its median execution rose from 3.987 to 40.259 µs. A cheaper search can cost more at execution time.</p></section><section class="case-section"><h2>Measurement scope</h2><p>The final course report covers three workloads on one Linux i3-1315U machine. Timing builds ran with tracing disabled and report warm-cache medians across 28 samples. The report documents AI assistance with source changes, debugging, trace interpretation, and writing.</p></section>
       </div>
     </div>
-    <div class="prose"><p>For an individual Advanced Topics in Databases project, I instrumented SQLite’s N3 planner and built a Python trace parser and an offline browser viewer to replay its decisions.</p><p>On TPC-H SF1 query 8, connected-prefix pruning reduced cost evaluations from 823 to 244 and median statement preparation from 31.463 to 22.430 µs. Both builds returned the same rows with the same final plan.</p><p>A selective-dimensions counterexample ran about 10× slower after pruning. The rule discarded the prefix that let SQLite use both columns of a composite index. The repository includes the trace, timing data, and final course report.</p></div>
-    <div class="detail-actions"><a class="button button--primary" href="https://github.com/Jdsb06/adbms-project">Source on GitHub <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M5 5h6v6"/></svg></a></div>
+    <section class="section related"><div class="section-heading"><h2>From the <em>notebook.</em></h2></div><ul class="notes"><li><a href="/blog/2026-sqlite-preparation-and-execution/">
+    <span class="eyebrow note-meta">Databases<time datetime="2026-11-29">Nov 29, 2026</time></span>
+    <span class="note-title"><strong>The two clocks of a SQL query</strong><span>What a smaller join search saves at preparation time, and what it can lose at execution time.</span></span>
+    <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+  </a></li></ul></section>
+    <section class="section related"><div class="section-heading"><h2>Connected <em>work.</em></h2></div><ul class="related-grid">
+      <li><a class="text-link" href="/projects/lru-k-buffer-cache/">LRU-K buffer cache simulator<svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a><p>A buffer-pool simulator for comparing recency and reference history under seeded workloads.</p></li><li><a class="text-link" href="/projects/database-histograms/">Database histograms and statistics<svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a><p>Exploring PostgreSQL statistics and building V-optimal histograms for sampled data.</p></li><li><a class="text-link" href="/projects/financial-ledger/">Double-entry financial ledger<svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a><p>A simulated wallet and merchant dashboard with idempotent transfers, payouts, and auditable statements.</p></li>
+    </ul></section>
   </article></main>
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>© Jashandeep Singh Bedi</span>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="wordmark" href="/" aria-label="Jashan, indexed. Home"><svg class="monogram" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="2" stroke="currentColor"/><path d="M20 11v17a7 7 0 0 1-7 7H9m15-24h5a9 9 0 0 1 0 18h-5V11Zm0 18v6h11m3-1h2v2h-2z" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span>Jashan, <em>indexed.</em></span></a>
+      <p>Jashandeep Singh Bedi <span>·</span> Bengaluru, India</p>
+      <div class="footer-links"><a href="https://github.com/Jdsb06">GitHub <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a href="/contact/">Contact <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a><a href="#top">Top <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3m-4 4 4-4 4 4"/></svg></a></div>
     </div>
   </footer>
+  <dialog class="palette" aria-labelledby="palette-title" data-palette>
+    <div class="palette-head"><h2 id="palette-title">Search the index</h2><button type="button" class="icon-button" data-close-palette aria-label="Close search"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>
+    <label for="site-search" class="sr-only">Search pages, projects, and notes</label>
+    <input id="site-search" type="search" placeholder="Try “InfiniBand” or “SQLite”" autocomplete="off" autofocus>
+    <p class="eyebrow" data-palette-status role="status"></p>
+    <ul data-palette-results></ul>
+    <p class="palette-help"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>↵</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
 </body>
 </html>

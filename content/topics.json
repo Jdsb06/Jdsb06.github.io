@@ -1,0 +1,56 @@
+[
+  {
+    "id": "databases",
+    "title": "Databases & storage",
+    "summary": "Query planning, buffer pools, and the work a database does on your behalf.",
+    "symbol": "database"
+  },
+  {
+    "id": "systems",
+    "title": "Operating systems & systems programming",
+    "summary": "Memory, process control, and what happens at the Linux boundary.",
+    "symbol": "memory"
+  },
+  {
+    "id": "hpc",
+    "title": "HPC & networking",
+    "summary": "Latency, throughput, and the way computation moves between machines.",
+    "symbol": "network"
+  },
+  {
+    "id": "architecture",
+    "title": "Computer architecture",
+    "summary": "From assembly source to the stages of a processor.",
+    "symbol": "chip"
+  },
+  {
+    "id": "ml",
+    "title": "Machine learning & AI",
+    "summary": "Model evaluation, explanations, and experiments with learning systems.",
+    "symbol": "model"
+  },
+  {
+    "id": "software",
+    "title": "Software engineering",
+    "summary": "Transactions, backend design, and software built with a team.",
+    "symbol": "ledger"
+  },
+  {
+    "id": "web",
+    "title": "Web & interaction",
+    "summary": "Interfaces for browsing, learning, and getting things done.",
+    "symbol": "web"
+  },
+  {
+    "id": "data",
+    "title": "Data, mathematics & finance",
+    "summary": "Statistics, optimization, and making sense of a dataset.",
+    "symbol": "chart"
+  },
+  {
+    "id": "tools",
+    "title": "Tools & experiments",
+    "summary": "Small utilities, prototypes, and everyday problems worth solving.",
+    "symbol": "tool"
+  }
+]

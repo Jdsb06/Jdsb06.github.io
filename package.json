@@ -5,7 +5,8 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "build": "node scripts/build.ts",
-    "check": "node scripts/build.ts --check",
+    "check": "node scripts/build.ts --check && node scripts/check.mjs",
+    "check:browser": "node scripts/browser-check.mjs",
     "preview": "python3 -m http.server 8000 --bind 127.0.0.1"
   },
   "devDependencies": { "marked": "16.4.2" }
