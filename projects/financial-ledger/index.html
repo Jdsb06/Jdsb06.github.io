@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ed">
+  <title>Double-entry financial ledger | Jashandeep Singh Bedi</title>
+  <meta name="description" content="A simulated wallet and merchant dashboard with idempotent transfers, payouts, and auditable statements.">
+  <link rel="canonical" href="https://jdsb06.github.io/projects/financial-ledger/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Double-entry financial ledger | Jashandeep Singh Bedi">
+  <meta property="og:description" content="A simulated wallet and merchant dashboard with idempotent transfers, payouts, and auditable statements.">
+  <meta property="og:url" content="https://jdsb06.github.io/projects/financial-ledger/">
+  <meta property="og:image" content="https://jdsb06.github.io/assets/portrait.webp">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/eb-garamond.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="module" src="/assets/site.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="header wrap" id="top">
+    <a class="wordmark" href="/" aria-label="Jashandeep Singh Bedi home">JDSB<span aria-hidden="true">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/#work" aria-current="true">Work</a>
+      <a href="/#about">About</a>
+      <a href="/#writing">Writing</a>
+    </nav>
+    <a class="resume-link" href="/resume.pdf">Résumé <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M5 5h6v6"/></svg></a>
+  </header>
+  <main id="main" tabindex="-1"><article class="wrap detail">
+    <header class="page-heading">
+    <a class="back" href="/projects/"><span aria-hidden="true">←</span> All projects</a>
+    <h1>Double-entry financial ledger</h1>
+    <p>A simulated wallet and merchant dashboard with idempotent transfers, payouts, and auditable statements.</p>
+  </header>
+    <div class="detail-meta"><p class="label">Backend engineering · November 2026</p><ul class="tags" aria-label="Technologies"><li>FastAPI</li><li>SQLite WAL</li><li>React</li></ul></div>
+    <div class="art art--ledger" aria-hidden="true">
+      <div class="ledger-panel">
+        <div class="ledger-header">Journal entry <span>POSTED</span></div>
+        <div class="ledger-row"><span>Debit</span><strong>−100.00</strong></div>
+        <div class="ledger-row"><span>Credit</span><strong>+100.00</strong></div>
+        <div class="ledger-total"><span>Net movement</span><strong>0.00</strong></div>
+      </div>
+    </div>
+    <div class="prose"><p>I led ledger delivery on a four-person software engineering team and worked on simulated payouts, running-balance statements, and webhook replay.</p><p>In threaded and multiprocess tests, eight concurrent requests sharing an idempotency key posted one transfer. Our team passed 253 backend tests and eight cross-browser tests.</p></div>
+    <div class="detail-actions"><a class="button button--primary" href="https://github.com/Jdsb06/SELab_project">Source on GitHub <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M5 5h6v6"/></svg></a></div>
+  </article></main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© Jashandeep Singh Bedi</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

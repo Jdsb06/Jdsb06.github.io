@@ -1,0 +1,141 @@
+[
+  {
+    "slug": "sqlite-query-optimization",
+    "title": "Inside SQLite’s query planner",
+    "category": "Database systems",
+    "date": "November 2026",
+    "summary": "I traced how SQLite chooses a join order, then tested a pruning rule that cuts the number of candidate plans it evaluates.",
+    "stack": ["C", "SQLite", "Python", "TPC-H"],
+    "featured": true,
+    "visual": "query",
+    "links": [
+      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/adbms-project" }
+    ],
+    "details": [
+      "For an individual Advanced Topics in Databases project, I instrumented SQLite’s N3 planner and built a Python trace parser and an offline browser viewer to replay its decisions.",
+      "On TPC-H SF1 query 8, connected-prefix pruning reduced cost evaluations from 823 to 244 and median statement preparation from 31.463 to 22.430 µs. Both builds returned the same rows with the same final plan.",
+      "A selective-dimensions counterexample ran about 10× slower after pruning. The rule discarded the prefix that let SQLite use both columns of a composite index. The repository includes the trace, timing data, and final course report."
+    ]
+  },
+  {
+    "slug": "financial-ledger",
+    "title": "Double-entry financial ledger",
+    "category": "Backend engineering",
+    "date": "November 2026",
+    "summary": "A simulated wallet and merchant dashboard with idempotent transfers, payouts, and auditable statements.",
+    "stack": ["FastAPI", "SQLite WAL", "React"],
+    "featured": true,
+    "visual": "ledger",
+    "links": [
+      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/SELab_project" }
+    ],
+    "details": [
+      "I led ledger delivery on a four-person software engineering team and worked on simulated payouts, running-balance statements, and webhook replay.",
+      "In threaded and multiprocess tests, eight concurrent requests sharing an idempotency key posted one transfer. Our team passed 253 backend tests and eight cross-browser tests."
+    ]
+  },
+  {
+    "slug": "mpi-rdma-benchmarks",
+    "title": "Measuring MPI and RDMA",
+    "category": "High-performance computing",
+    "date": "September 2026",
+    "summary": "I measured how eager and rendezvous transfer protocols behave as messages grow from one byte to 128 MB.",
+    "stack": ["C", "MPI", "InfiniBand Verbs"],
+    "featured": true,
+    "visual": "network",
+    "links": [
+      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/nhpc/tree/4a163817d5ad18c9fcdb147a4006e2dcd542119b/a3" }
+    ],
+    "details": [
+      "I implemented eager transfers with a registered ring buffer and rendezvous transfers with direct RDMA writes. I compared both against an MPI send/receive baseline using the median of 100 measurements per size.",
+      "I timed registration, handshakes, data transfer, and deregistration separately to see which costs mattered at different message sizes."
+    ]
+  },
+  {
+    "slug": "taskforge",
+    "title": "TaskForge",
+    "category": "Systems programming",
+    "date": "April 2026",
+    "summary": "A multi-client TCP job server in C that bounds concurrent child processes by CPU core count.",
+    "stack": ["C", "POSIX sockets", "Semaphores"],
+    "details": [
+      "I built fixed-size frame handling, three access roles, and file locking for the user and audit records. Named semaphores limit simultaneous jobs, while a nonblocking wait loop cleans up exited children.",
+      "I validated server behavior with a 132-check automated harness."
+    ]
+  },
+  {
+    "slug": "lru-k-buffer-cache",
+    "title": "LRU-K buffer cache simulator",
+    "category": "Database systems",
+    "date": "September 2026",
+    "summary": "A simulator for comparing page replacement policies across seeded workloads and buffer sizes.",
+    "stack": ["C++", "LRU-K", "Simulation"],
+    "links": [
+      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/adbms" }
+    ],
+    "details": [
+      "I implemented timestamp histories, correlated-reference filtering, expiry of retained histories, and deterministic eviction. The default two-pool experiment compares LRU-1, LRU-2, and LRU-3 across 13 buffer sizes and 100,000 page references."
+    ]
+  },
+  {
+    "slug": "viper64",
+    "aliases": ["project-2"],
+    "title": "Viper64",
+    "category": "Computer architecture",
+    "date": "2025",
+    "summary": "A five-stage RISC-V processor simulator with hazard detection, forwarding, and cycle-by-cycle tracing.",
+    "stack": ["Python", "RISC-V", "ISA simulation"],
+    "links": [
+      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/Viper64" }
+    ],
+    "details": [
+      "Our team modeled instruction fetch, decode, execute, memory, and write-back for a 64-bit pipeline. The simulator supports RV64IM and double-precision floating-point operations and can trace instructions through every stage."
+    ]
+  },
+  {
+    "slug": "smart-campus",
+    "title": "Smart Campus Assistant",
+    "category": "Full-stack engineering",
+    "date": "December 2025",
+    "summary": "A campus portal for enrollment, timetables, quizzes, and events.",
+    "stack": ["Java", "Spring Boot", "MySQL"],
+    "links": [
+      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/SmartCampus" }
+    ],
+    "details": [
+      "I led a six-person team and worked on authentication, access control, database migrations, enrollment, and analytics dashboards."
+    ]
+  },
+  {
+    "slug": "brainhack",
+    "aliases": ["project-1"],
+    "title": "BrainHack",
+    "category": "Applied machine learning",
+    "date": "April 2025",
+    "summary": "A digital wellness project with focus tools, goal tracking, and a distraction classifier.",
+    "stack": ["TypeScript", "Python", "XGBoost", "Firebase"],
+    "links": [
+      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/BrainHack" },
+      { "label": "Live demo", "url": "https://brainhack-51c00.web.app/" }
+    ],
+    "details": [
+      "I built a binary distraction classifier on over 7,000 behavioral data points and evaluated it using stratified cross-validation. The team paired prediction with a web interface for building focus habits."
+    ]
+  },
+  {
+    "slug": "bookmyshow-cli",
+    "aliases": ["project-3"],
+    "title": "BookMyShow-style ticketing CLI",
+    "category": "Command-line tools",
+    "date": "2023",
+    "summary": "A Python and MySQL terminal application for browsing events and managing ticket bookings.",
+    "stack": ["Python", "MySQL", "pandas"],
+    "links": [
+      { "label": "Source on GitHub", "url": "https://github.com/Jdsb06/bookmyshow.py" },
+      { "label": "Read the write-up", "url": "/blog/2023-02-16-bookmyshow-cli/" }
+    ],
+    "details": [
+      "I built the application as a school project and later wrote about how its event listings, bookings, and database tables fit together."
+    ]
+  }
+]

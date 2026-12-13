@@ -1,0 +1,26 @@
+{
+  "name": "Jashandeep Singh Bedi",
+  "nameLines": ["Jashandeep", "Singh Bedi"],
+  "monogram": "JDSB",
+  "role": "Systems & software engineering",
+  "location": "Bengaluru, India",
+  "url": "https://jdsb06.github.io",
+  "email": "jashandeepsingh.b@iiitb.ac.in",
+  "github": "https://github.com/Jdsb06",
+  "linkedin": "https://www.linkedin.com/in/jdsb06/",
+  "portrait": "/assets/portrait.webp",
+  "intro": "I’m a computer science student at IIIT Bangalore. I build database experiments, backend systems, and occasionally an interface worth tinkering with.",
+  "about": [
+    "I’m Jashan, an Integrated M.Tech student in Computer Science at IIIT Bangalore. I’m drawn to the decisions software makes under the hood, from how a database picks a join order to what happens when eight requests try to move the same money.",
+    "I also like building for the person on the other side of the screen. For Synergy, that meant a 3D landing page and a mobile event browser people could actually use on campus."
+  ],
+  "experience": [
+    { "title": "Integrated M.Tech, Computer Science", "organization": "IIIT Bangalore", "date": "2024–2029 (expected)" },
+    { "title": "Teaching Assistant, Operating Systems", "organization": "IIIT Bangalore", "date": "Aug–Dec 2026" },
+    { "title": "Frontend, Synergy website team", "organization": "IIIT Bangalore", "date": "Apr–Nov 2026" }
+  ],
+  "recognition": [
+    "2nd place, Systems Programming track, Synergy Low-Level Hackathon 2026",
+    "National semifinalist, Flipkart GRiD 8.0"
+  ]
+}

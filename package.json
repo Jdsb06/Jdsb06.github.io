@@ -1,0 +1,12 @@
+{
+  "name": "jdsb-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "check": "node scripts/build.ts --check",
+    "preview": "python3 -m http.server 8000 --bind 127.0.0.1"
+  },
+  "devDependencies": { "marked": "16.4.2" }
+}

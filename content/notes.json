@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "2025-06-05-particle-backgrounds-react",
+    "title": "Creating Interactive Particle Backgrounds in React",
+    "date": "2025-06-05",
+    "category": "Frontend",
+    "summary": "Canvas, mouse interaction, and the tricks that keep an animation running smoothly."
+  },
+  {
+    "slug": "2025-05-20-two-pass-mips-assembler",
+    "title": "Building a Two-Pass MIPS Assembler: A Deep Dive",
+    "date": "2025-05-20",
+    "category": "Systems",
+    "summary": "How a Python assembler resolves labels, encodes instructions, and emits MIPS machine code."
+  },
+  {
+    "slug": "2025-10-28-peru-24-7",
+    "title": "Launching Peru 24/7: Behind the Scenes with Your News Team",
+    "date": "2024-10-28",
+    "category": "Media",
+    "summary": "What went into the visual identity and edit of a student news project."
+  },
+  {
+    "slug": "2023-02-16-bookmyshow-cli",
+    "title": "BookMyShow CLI: Seamless Ticket Booking in Python & MySQL",
+    "date": "2023-02-16",
+    "category": "Software",
+    "summary": "Designing a terminal booking workflow and the MySQL tables that support it."
+  }
+]
